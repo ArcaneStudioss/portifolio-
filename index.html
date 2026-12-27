@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Dias | Sites e lojas online</title>
+<meta name="description" content="Gabriel Dias cria sites, cardápios digitais e lojas online pela Arcane Studios, no interior do Rio Grande do Sul.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1">
+<script>try{if(localStorage.getItem('luz')==='acesa')document.documentElement.dataset.luz='acesa'}catch(e){}</script>
+</head>
+<body>
+<a class="pular" href="#trabalho">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Gabriel Dias</a>
+  <nav aria-label="Principal">
+    <a href="#inicio">Início</a>
+    <a href="#trabalho">O que eu faço</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="luz" type="button" role="switch" aria-checked="false" aria-label="Acender a luz" hidden><span></span></button>
+</header>
+
+<main>
+  <section class="abertura" id="inicio">
+    <h1 class="nome" aria-label="Gabriel Dias">
+      <span class="palavra primeira" aria-hidden="true">GABRIEL</span>
+      <span class="vao">
+        <img class="retrato" src="img/gabriel-900.webp" srcset="img/gabriel-900.webp 900w, img/gabriel-1600.webp 1600w" sizes="(min-width: 800px) 54vw, 125vw" width="1600" height="1880" alt="Retrato em preto e branco de Gabriel, de terno e gravata-borboleta" fetchpriority="high">
+      </span>
+      <span class="palavra segunda" aria-hidden="true">DIAS</span>
+    </h1>
+    <p class="legenda esquerda">Crio sites e lojas online</p>
+    <p class="legenda direita">Fundador da Arcane Studios</p>
+  </section>
+
+  <section class="trabalho" id="trabalho">
+    <h2>O que eu faço</h2>
+    <p class="intro">Trabalho com negócios do interior do Rio Grande do Sul. Você fala direto comigo, do primeiro rascunho até o site no ar.</p>
+    <dl>
+      <div><dt>Página única</dt><dd>Apresenta o seu negócio e leva o cliente direto para o seu WhatsApp.</dd></div>
+      <div><dt>Site completo</dt><dd>De três a cinco páginas para mostrar a empresa, os serviços e como chegar.</dd></div>
+      <div><dt>Cardápio e catálogo</dt><dd>O cliente escolhe pelo celular e o pedido chega pronto na conversa.</dd></div>
+      <div><dt>Loja online</dt><dd>Produtos, carrinho e pagamento em um lugar que é só seu.</dd></div>
+    </dl>
+  </section>
+
+  <section class="contato" id="contato">
+    <h2>Vamos conversar sobre o seu site</h2>
+    <!-- TROCAR: coloque o link do WhatsApp em href (https://wa.me/55DDDNUMERO), apague aria-disabled e o aviso entre parênteses -->
+    <a class="botao" aria-disabled="true">Chamar no WhatsApp (falta o número)</a>
+  </section>
+</main>
+
+<footer><p>Gabriel Dias, Arcane Studios</p></footer>
+<script src="luz.js?v=1" defer></script>
+</body>
+</html>

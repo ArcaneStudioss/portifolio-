@@ -1,0 +1,102 @@
+@font-face { font-family: Anton; src: url(fontes/anton.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Outfit; src: url(fontes/outfit.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --fundo: #000; --letra: #f2f2f2; --texto: #fff; --apoio: #a6a6a6; --linha: #333;
+  --brilho: 0 0 .16em rgb(255 255 255 / .22);
+  --margem: 5vw;
+  color-scheme: dark;
+}
+:root[data-luz] {
+  --fundo: #fff; --letra: #0a0a0a; --texto: #0a0a0a; --apoio: #5c5c5c; --linha: #ccc;
+  --brilho: none;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scrollbar-color: var(--apoio) var(--fundo); }
+body { background: var(--fundo); color: var(--texto); font: 400 1.0625rem/1.55 Outfit, system-ui, sans-serif; transition: background-color .4s, color .4s; }
+a { color: inherit; }
+::selection { background: var(--texto); color: var(--fundo); }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 5px; }
+
+.pular { position: fixed; left: 1rem; top: -4rem; z-index: 9; padding: .7rem 1rem; background: var(--texto); color: var(--fundo); }
+.pular:focus { top: 1rem; }
+
+.topo { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem var(--margem); }
+.topo a { text-decoration: none; font-weight: 500; padding: .6rem 0; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.topo nav { display: flex; gap: 1.1rem; font-size: .95rem; }
+.marca { display: none; }
+.luz { width: 3.5rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.luz[hidden] { display: none; }
+.luz span { width: 3.1rem; height: 1.7rem; border-radius: 2rem; background: var(--linha); padding: .25rem; }
+.luz span::before { content: ''; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--texto); transition: transform .25s; }
+.luz[aria-checked=true] span::before { transform: translateX(1.4rem); }
+
+/* Abertura: o nome fica atrás da cabeça. No celular, DIAS passa na frente do terno. */
+.abertura { position: relative; overflow: hidden; height: 176vw; max-height: 100svh; min-height: 34rem; }
+.nome { font: 400 30vw/1 Anton, Impact, sans-serif; color: var(--letra); text-shadow: var(--brilho); }
+.palavra { position: absolute; left: 0; right: 0; text-align: center; }
+.primeira { top: 4.4rem; z-index: 1; }
+.segunda { bottom: 3.4rem; z-index: 3; }
+.vao { position: absolute; z-index: 2; left: 50%; top: calc(4.4rem + 19vw); }
+.retrato {
+  display: block; width: 125vw; max-width: none; height: auto; transform: translateX(-47.5%);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%);
+}
+.legenda { position: absolute; z-index: 4; bottom: 1.4rem; font-weight: 500; font-size: .84rem; }
+.esquerda { left: var(--margem); }
+.direita { right: var(--margem); }
+
+.trabalho { padding: 6rem var(--margem) 5rem; }
+h2 { font: 400 clamp(2.6rem, 6.4vw, 5.5rem)/1.08 Anton, Impact, sans-serif; text-wrap: balance; }
+.intro { margin-top: 1.4rem; max-width: 34ch; font-size: 1.3rem; line-height: 1.45; }
+dl { margin-top: 3.5rem; }
+dl div { padding: 1.5rem 0; border-top: 1px solid var(--linha); }
+dt { font-weight: 600; font-size: 1.45rem; line-height: 1.25; }
+dd { margin-top: .4rem; color: var(--apoio); max-width: 46ch; }
+
+.contato { padding: 5rem var(--margem) 7rem; }
+.botao { display: inline-block; margin-top: 2.2rem; padding: 1.05rem 1.7rem; background: var(--texto); color: var(--fundo); font-weight: 600; text-decoration: none; }
+.botao[aria-disabled] { background: none; color: var(--apoio); outline: 1px dashed var(--apoio); }
+footer { padding: 1.6rem var(--margem); color: var(--apoio); font-size: .95rem; }
+
+@media (max-width: 799px) {
+  :root[data-luz] .retrato { -webkit-mask-image: none; mask-image: none; }
+  :root[data-luz] :is(.segunda, .legenda) { color: #fff; }
+}
+
+@media (min-width: 800px) {
+  :root { --margem: 3vw; }
+  .marca { display: block; }
+  .topo { display: grid; grid-template-columns: 1fr auto 1fr; padding-block: 1.3rem; }
+  .topo nav { gap: 4vw; font-size: 1.05rem; }
+  .luz { justify-self: end; }
+
+  .abertura { --t: min(17.3vw, 37svh); height: clamp(var(--t) * 2.7, 100svh, var(--t) * 4.1); max-height: none; min-height: 0; }
+  .abertura::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--fundo)); z-index: 3; pointer-events: none; }
+  .nome { position: absolute; inset: calc(var(--t) * .62) 0 auto; display: flex; justify-content: center; font-size: var(--t); }
+  .palavra { position: relative; inset: auto; }
+  .vao { position: relative; inset: auto; width: .72em; }
+  .retrato { position: absolute; left: 50%; top: -.31em; width: 3.05em; }
+  .legenda { bottom: auto; top: calc(var(--t) * 1.8); font-size: clamp(1rem, 1.4vw, 1.3rem); }
+  .esquerda { left: calc(50vw - var(--t) * 2.72); }
+  .direita { right: calc(50vw - var(--t) * 2.72); }
+
+  .trabalho { display: grid; grid-template: auto 1fr / 5fr 6fr; column-gap: 6vw; padding-block: 9rem 7rem; }
+  .trabalho h2, .intro { grid-column: 1; }
+  .intro { align-self: start; }
+  dl { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .contato { padding-block: 6rem 9rem; }
+  .contato h2 { max-width: 14ch; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retrato { animation: acender 1.5s .15s cubic-bezier(.3, 0, .2, 1) both; }
+  @keyframes acender { from { filter: brightness(0); } to { filter: brightness(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .luz span::before { transition: none; }
+}
