@@ -36,7 +36,7 @@ a { color: inherit; }
 
 /* Abertura: o nome cheio fica atrás da foto e uma cópia só com o contorno passa na frente.
    No celular, DIAS fica cheio na frente do terno. */
-.abertura { position: relative; overflow: hidden; height: 166vw; max-height: 100svh; min-height: 34rem; }
+.abertura { position: relative; overflow: hidden; background: var(--fundo); height: 166vw; max-height: 100svh; min-height: 34rem; }
 .nome { font: 400 30vw/1 Anton, Impact, sans-serif; color: var(--letra); text-shadow: var(--brilho); }
 .contorno { color: transparent; text-shadow: none; -webkit-text-stroke: clamp(1.25px, .14vw, 3px) var(--contorno); pointer-events: none; }
 .palavra { position: absolute; left: 0; right: 0; text-align: center; }
@@ -44,9 +44,9 @@ a { color: inherit; }
 .contorno .primeira { z-index: 3; }
 .contorno .segunda { display: none; }
 .segunda { bottom: 3.4rem; z-index: 3; }
-.vao { position: absolute; z-index: 2; left: 50%; top: calc(4.4rem + 5vw); }
+.vao { position: absolute; z-index: 2; left: 50%; top: calc(4.4rem - 7.5vw); }
 .retrato {
-  display: block; width: 125vw; max-width: none; height: auto; transform: translateX(-47.5%);
+  display: block; width: 185vw; max-width: none; height: auto; transform: translateX(-42.4%);
   -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%);
 }
 .legenda { position: absolute; z-index: 4; bottom: 1.4rem; font-weight: 500; font-size: .84rem; }
@@ -66,9 +66,13 @@ dd { margin-top: .4rem; color: var(--apoio); max-width: 46ch; }
 .botao[aria-disabled] { background: none; color: var(--apoio); outline: 1px dashed var(--apoio); }
 footer { padding: 1.6rem var(--margem); color: var(--apoio); font-size: .95rem; }
 
+/* No celular a abertura fica escura mesmo com a luz acesa */
 @media (max-width: 799px) {
-  :root[data-luz] .retrato { -webkit-mask-image: none; mask-image: none; }
-  :root[data-luz] :is(.segunda, .legenda) { color: #fff; }
+  :root[data-luz] :is(.abertura, .topo) {
+    --fundo: #000; --letra: #f2f2f2; --texto: #fff; --linha: #444; --contorno: #f2f2f2;
+    --brilho: 0 0 .16em rgb(255 255 255 / .22);
+    color: var(--texto);
+  }
 }
 
 @media (min-width: 800px) {
@@ -85,7 +89,7 @@ footer { padding: 1.6rem var(--margem); color: var(--apoio); font-size: .95rem; 
   .nome .segunda { z-index: 1; }
   .contorno .palavra.palavra { display: block; z-index: 3; }
   .vao { position: relative; inset: auto; width: .2em; }
-  .retrato { position: absolute; left: 50%; top: -.3em; width: 2.95em; }
+  .retrato { position: absolute; left: 50%; top: -.6em; width: 4.38em; }
   .legenda { bottom: auto; top: calc(var(--t) * 1.8); font-size: clamp(1rem, 1.4vw, 1.3rem); }
   .esquerda { left: calc(50vw - var(--t) * 2.5); }
   .direita { right: calc(50vw - var(--t) * 2.5); }
