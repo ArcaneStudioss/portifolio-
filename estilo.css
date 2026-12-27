@@ -2,13 +2,13 @@
 @font-face { font-family: Outfit; src: url(fontes/outfit.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --fundo: #000; --letra: #f2f2f2; --texto: #fff; --apoio: #a6a6a6; --linha: #333;
+  --fundo: #000; --letra: #f2f2f2; --texto: #fff; --apoio: #a6a6a6; --linha: #333; --contorno: #f2f2f2;
   --brilho: 0 0 .16em rgb(255 255 255 / .22);
   --margem: 5vw;
   color-scheme: dark;
 }
 :root[data-luz] {
-  --fundo: #fff; --letra: #0a0a0a; --texto: #0a0a0a; --apoio: #5c5c5c; --linha: #ccc;
+  --fundo: #fff; --letra: #0a0a0a; --texto: #0a0a0a; --apoio: #5c5c5c; --linha: #ccc; --contorno: #fff;
   --brilho: none;
   color-scheme: light;
 }
@@ -34,13 +34,17 @@ a { color: inherit; }
 .luz span::before { content: ''; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--texto); transition: transform .25s; }
 .luz[aria-checked=true] span::before { transform: translateX(1.4rem); }
 
-/* Abertura: o nome fica atrás da cabeça. No celular, DIAS passa na frente do terno. */
-.abertura { position: relative; overflow: hidden; height: 176vw; max-height: 100svh; min-height: 34rem; }
+/* Abertura: o nome cheio fica atrás da foto e uma cópia só com o contorno passa na frente.
+   No celular, DIAS fica cheio na frente do terno. */
+.abertura { position: relative; overflow: hidden; height: 166vw; max-height: 100svh; min-height: 34rem; }
 .nome { font: 400 30vw/1 Anton, Impact, sans-serif; color: var(--letra); text-shadow: var(--brilho); }
+.contorno { color: transparent; text-shadow: none; -webkit-text-stroke: clamp(1.25px, .14vw, 3px) var(--contorno); pointer-events: none; }
 .palavra { position: absolute; left: 0; right: 0; text-align: center; }
 .primeira { top: 4.4rem; z-index: 1; }
+.contorno .primeira { z-index: 3; }
+.contorno .segunda { display: none; }
 .segunda { bottom: 3.4rem; z-index: 3; }
-.vao { position: absolute; z-index: 2; left: 50%; top: calc(4.4rem + 19vw); }
+.vao { position: absolute; z-index: 2; left: 50%; top: calc(4.4rem + 5vw); }
 .retrato {
   display: block; width: 125vw; max-width: none; height: auto; transform: translateX(-47.5%);
   -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%);
@@ -74,15 +78,17 @@ footer { padding: 1.6rem var(--margem); color: var(--apoio); font-size: .95rem; 
   .topo nav { gap: 4vw; font-size: 1.05rem; }
   .luz { justify-self: end; }
 
-  .abertura { --t: min(17.3vw, 37svh); height: clamp(var(--t) * 2.7, 100svh, var(--t) * 4.1); max-height: none; min-height: 0; }
+  .abertura { --t: min(18.5vw, 38svh); height: clamp(var(--t) * 2.7, 100svh, var(--t) * 4.1); max-height: none; min-height: 0; }
   .abertura::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--fundo)); z-index: 3; pointer-events: none; }
   .nome { position: absolute; inset: calc(var(--t) * .62) 0 auto; display: flex; justify-content: center; font-size: var(--t); }
   .palavra { position: relative; inset: auto; }
-  .vao { position: relative; inset: auto; width: .72em; }
-  .retrato { position: absolute; left: 50%; top: -.31em; width: 3.05em; }
+  .nome .segunda { z-index: 1; }
+  .contorno .palavra.palavra { display: block; z-index: 3; }
+  .vao { position: relative; inset: auto; width: .2em; }
+  .retrato { position: absolute; left: 50%; top: -.3em; width: 2.95em; }
   .legenda { bottom: auto; top: calc(var(--t) * 1.8); font-size: clamp(1rem, 1.4vw, 1.3rem); }
-  .esquerda { left: calc(50vw - var(--t) * 2.72); }
-  .direita { right: calc(50vw - var(--t) * 2.72); }
+  .esquerda { left: calc(50vw - var(--t) * 2.5); }
+  .direita { right: calc(50vw - var(--t) * 2.5); }
 
   .trabalho { display: grid; grid-template: auto 1fr / 5fr 6fr; column-gap: 6vw; padding-block: 9rem 7rem; }
   .trabalho h2, .intro { grid-column: 1; }
